@@ -3,8 +3,6 @@ using TMPro;
 
 public class questionari : MonoBehaviour
 {
-    //EN PROGRÉS: Encara falta per implementar la lógia de premer cada botó i que comprovi si es correcte o no.
-
 
     public int maxTries = 3; // El màxim d'intents que es poden fer abans de reiniciar-se el questionari
 
@@ -14,15 +12,54 @@ public class questionari : MonoBehaviour
 
     public TextMeshProUGUI questionText; // El text on apareixerà cada pregunta
 
+    public TextMeshProUGUI answer1Text; // El text on apareixerà la resposta 1
+    public TextMeshProUGUI answer2Text; // El text on apareixerà la resposta 2
+    public TextMeshProUGUI answer3Text; // El text on apareixerà la resposta 3
+
+
     public GameObject Button1; // Un des botóns del questionari
     public GameObject Button2; // Un des botóns del questionari
     public GameObject Button3; // Un des botóns del questionari
+
+
+    // Preguntes
 
     string question1 = "Quins sensors hi ha?"; // El text de la pregunta 1
     string question2 = "On es troben els personatges al principi?"; // El text de la pregunta 2
     string question3 = "On se situa l'Anna?"; // El text de la pregunta 3
     string question4 = "Per a què serveix l'AIS?"; // El text de la pregunta 4
     string question5 = "Quins contaminants té un remolcador?"; // El text de la pregunta 5
+
+
+    // Respostes pregunta 1;
+
+    string q1_Answer1 = "A) Cabalímetre, AIS i Test Marítim.";
+    string q1_Answer2 = "B) Testo i sensor de fum.";
+    string q1_Answer3 = "C) Actuadors, AIS i cabalímetre.";
+
+    // Respostes pregunta 2;
+
+    string q2_Answer1 = "A) Al despatx d'una escola.";
+    string q2_Answer2 = "B) Al despatx de la UPC.";
+    string q2_Answer3 = "C) A la pissarra.";
+
+    // Respostes pregunta 3;
+
+    string q3_Answer1 = "A) Al Port.";
+    string q3_Answer2 = "B) A Solsona.";
+    string q3_Answer3 = "C) A Barcelona.";
+
+    // Respostes pregunta 4;
+
+    string q4_Answer1 = "A) Serveix per localitzar sensors.";
+    string q4_Answer2 = "B) Serveix per veure els gasos.";
+    string q4_Answer3 = "C) Serveix per localitzar vaixells.";
+
+    // Respostes pregunta 5;
+
+    string q5_Answer1 = "A) Sofre i oxigen.";
+    string q5_Answer2 = "B) Sofre, diòxid de carboni i monòxid.";
+    string q5_Answer3 = "C) Diòxid de carboni i monòxid de carboni (Sofre no, perquè el Mediterrani és zona segura).";
 
 
     // Start
@@ -42,26 +79,41 @@ public class questionari : MonoBehaviour
         if (currentQuestion == 1)
         {
             questionText.text = question1; // Text de la pregunta
+            answer1Text.text = q1_Answer1;
+            answer2Text.text = q1_Answer2;
+            answer3Text.text = q1_Answer3;
             correctAnswer = 1; // Resposta correcta de la pregunta
         }
         else if (currentQuestion == 2)
         {
             questionText.text = question2;
+            answer1Text.text = q2_Answer1;
+            answer2Text.text = q2_Answer2;
+            answer3Text.text = q2_Answer3;
             correctAnswer = 2;
         }
         else if (currentQuestion == 3)
         {
             questionText.text = question3;
+            answer1Text.text = q3_Answer1;
+            answer2Text.text = q3_Answer2;
+            answer3Text.text = q3_Answer3;
             correctAnswer = 3;
         }
         else if (currentQuestion == 4)
         {
             questionText.text = question4;
+            answer1Text.text = q4_Answer1;
+            answer2Text.text = q4_Answer2;
+            answer3Text.text = q4_Answer3;
             correctAnswer = 3;
         }
         else if (currentQuestion == 5)
         {
             questionText.text = question5;
+            answer1Text.text = q5_Answer1;
+            answer2Text.text = q5_Answer2;
+            answer3Text.text = q5_Answer3;
             correctAnswer = 3;
         }
     }
@@ -71,5 +123,18 @@ public class questionari : MonoBehaviour
         currentQuestion++;
 
         QuestionCheck();
+    }
+
+    public void CheckAnswer(int answer) // Comprova si la resposta es correcta al clicar un botó
+    {
+        if (answer == correctAnswer)
+        {
+            NextQuestion();
+            Debug.Log("Resposta correta");
+        }
+        else
+        {
+            Debug.Log("Resposta Incorreta");
+        }
     }
 }
