@@ -5,6 +5,7 @@ public class questionari : MonoBehaviour
 {
 
     public int maxTries = 3; // El màxim d'intents que es poden fer abans de reiniciar-se el questionari
+    public int currentTry = 0; // Quantes vegades has fallat
 
     int currentQuestion = 1; // La pregunta actual
 
@@ -15,6 +16,9 @@ public class questionari : MonoBehaviour
     public TextMeshProUGUI answer1Text; // El text on apareixerà la resposta 1
     public TextMeshProUGUI answer2Text; // El text on apareixerà la resposta 2
     public TextMeshProUGUI answer3Text; // El text on apareixerà la resposta 3
+
+    public TextMeshProUGUI correctText; // El text on apareixeran les respostes correctes que portes
+    public TextMeshProUGUI triesText; // El text on apareixeran els intents que portes
 
 
     public GameObject Button1; // Un des botóns del questionari
@@ -121,8 +125,19 @@ public class questionari : MonoBehaviour
     void NextQuestion() // Passa a la seguent pregunta
     {
         currentQuestion++;
-
+        correctText.text = (currentQuestion).ToString(); // Actualitzar el text de les preguntes acertades
         QuestionCheck();
+    }
+
+    void Incorrect() // Quan falles la pregunta
+    {
+        currentTry++;
+        triesText.text = (currentTry + 1).ToString();
+
+        if (currentTry == maxTries)
+        {
+            GameOver();
+        }
     }
 
     public void CheckAnswer(int answer) // Comprova si la resposta es correcta al clicar un botó
@@ -134,7 +149,16 @@ public class questionari : MonoBehaviour
         }
         else
         {
+            Incorrect();
             Debug.Log("Resposta Incorreta");
         }
+    }
+
+    void GameOver() // Logica del que passa quan perds
+    {
+        currentQuestion = 1;
+        currentTry = 0;
+        Debug.Log("Has perdut");
+        QuestionCheck();
     }
 }
