@@ -1,6 +1,9 @@
 using UnityEngine;
 using TMPro;
 
+// DESCRIPCIÓ: Aquest script s'encarrega de la part de les preguntes del trencaclosques 6
+// FUNCIONAMENT: Aquest script es troba al GameManager
+
 public class questionari : MonoBehaviour
 {
 
