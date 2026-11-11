@@ -5,18 +5,16 @@ using UnityEngine.InputSystem;
 public class InfoVaixell : MonoBehaviour
 {
 
-    private static InfoVaixell objecteActual;
+    private static InfoVaixell objecteActual; // S'assigna a sí mateix (perqué puguem utilitzar l'script varies vegades en una escena
 
 
-    [Header("Text")]
+
     [TextArea]
-    public string missatge;
+    public string missatge; // Variable del contingut del text
 
-    [Header("UI")]
     public RectTransform tooltipPanel;
-    public TMPro.TMP_Text tooltipText;
+    public TMPro.TMP_Text tooltipText; // Variable del text
 
-    [Header("Posició")]
     public Vector2 offset = new Vector2(20f, -20f);
 
     private Camera cameraPrincipal;
@@ -28,7 +26,7 @@ public class InfoVaixell : MonoBehaviour
         cameraPrincipal = Camera.main;
         colider = GetComponent<Collider2D>();
 
-        tooltipPanel.gameObject.SetActive(false);
+        tooltipPanel.gameObject.SetActive(false); // A l'iniciar l'escena, el panell s'oculta
     }
 
     private void Update()
@@ -36,13 +34,13 @@ public class InfoVaixell : MonoBehaviour
         if (Mouse.current == null)
             return;
 
-        Vector2 posicioPantalla = Mouse.current.position.ReadValue();
+        Vector2 posicioPantalla = Mouse.current.position.ReadValue(); // Llegim la posició del ratolí
 
         Vector2 posicioMon = cameraPrincipal.ScreenToWorldPoint(posicioPantalla);
 
         bool ratoliSobreObjecte = colider.OverlapPoint(posicioMon);
 
-        if (ratoliSobreObjecte)
+        if (ratoliSobreObjecte) // Si el ratolí està sobre l'objecte, activa el panell, tenint en compte va variable offset configurable
         {
             objecteActual = this;
 

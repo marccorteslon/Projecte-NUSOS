@@ -1,13 +1,15 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using TMPro;
 
 // DESCRIPCIÓ: Aquest script s'encarrega de gestionar la part del trencaclosques 5 en la que arrossegues els sensors als vaixells
 // FUNCIONAMENT: Aquest script s'ha d'aplicar a cada sensor (element UI) i s'ha d'assignar on vols que vagi posat el sensor
-
-// EN DESENVOLUPAMENT: Aquest script encara está en desenvolupament, falta porgramar el que passa quan acertes
+// Aquest script s'està utilitzant als trencaclosques 3 i 5
 
 public class UI_Drag : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHandler
 {
+
+    public TextMeshProUGUI debugText; // El text del debug
 
     private RectTransform rectTransform; // Transform de la imatge UI
 
@@ -40,11 +42,12 @@ public class UI_Drag : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragH
         if (RectTransformUtility.RectangleContainsScreenPoint
             (objective, eventData.position, eventData.pressEventCamera)) // Comprovem si la imatge està sobre l'objectiu
         {
-            Debug.Log("Correcte"); // Falta fer la logica del que passa quan acertes
+            debugText.text = "Correcte"; // Text de la pregunta
         } 
+
         else
         {
-            Debug.Log("Incorrecte"); // Falta fer la logica del que passa quan falles
+            debugText.text = "Inorrecte"; // Text de la pregunta
         }
     }
 }
