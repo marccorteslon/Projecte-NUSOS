@@ -6,6 +6,27 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Marc_MiniGameTests/menu.unity
+    guid: 18afa90f83d9205489767c6543788388
+  - enabled: 1
+    path: Assets/Scenes/Marc_MiniGameTests/1r_trencaclosques.unity
+    guid: dfb0d38688d696d48bae707a02432401
+  - enabled: 1
+    path: Assets/Scenes/Marc_MiniGameTests/2n_trencaclosques.unity
+    guid: 9b5ccf44c17eb4b48a6da14d30efb75b
+  - enabled: 1
+    path: Assets/Scenes/Marc_MiniGameTests/3r_trencaclosques.unity
+    guid: 679d0c98e2ab73346920c4d4ad2abd9d
+  - enabled: 1
+    path: Assets/Scenes/Marc_MiniGameTests/4t_trencaclosques.unity
+    guid: 4ae27f6893dd32943b299b22df8de243
+  - enabled: 1
+    path: Assets/Scenes/Marc_MiniGameTests/5e_trencaclosques.unity
+    guid: 1d738e5c157813f479fa51001c4a1c70
+  - enabled: 1
+    path: Assets/Scenes/Marc_MiniGameTests/6e_trencaclosques.unity
+    guid: ed0c5f1e45c14274a88b9f578575bae1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects:

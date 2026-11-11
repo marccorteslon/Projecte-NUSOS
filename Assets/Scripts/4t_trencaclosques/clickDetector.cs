@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class smokeChecker : MonoBehaviour
+public class clickDetector : MonoBehaviour
 {
 
     public GameObject CO2;
