@@ -14,6 +14,8 @@ public class questionari : MonoBehaviour
 
     int correctAnswer = 0; // El numero de cada resposta correcta (de l'1 al 3) cada numero correspon a cada botó, i el valor de la variable canvia segons la pregunta
 
+    public CanviarEscena canviarEscena; // Referencia a l'script CanviarEscena per canviar d'escena
+
     public TextMeshProUGUI questionText; // El text on apareixerà cada pregunta
 
     public TextMeshProUGUI answer1Text; // El text on apareixerà la resposta 1
@@ -163,5 +165,10 @@ public class questionari : MonoBehaviour
         currentTry = 0;
         Debug.Log("Has perdut");
         QuestionCheck();
+    }
+    void Win() // Logica del que passa quan guanyes
+    {
+        Debug.Log("Has guanyat");
+        canviarEscena.ChangeScene(menu);
     }
 }
