@@ -127,15 +127,15 @@ public class questionari : MonoBehaviour
 
     void NextQuestion() // Passa a la seguent pregunta
     {
-        currentQuestion++;
         correctText.text = (currentQuestion).ToString(); // Actualitzar el text de les preguntes acertades
+        currentQuestion++;
         QuestionCheck();
     }
 
     void Incorrect() // Quan falles la pregunta
     {
         currentTry++;
-        triesText.text = (currentTry + 1).ToString();
+        triesText.text = (currentTry).ToString();
 
         if (currentTry == maxTries)
         {
