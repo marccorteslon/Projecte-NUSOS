@@ -1655,6 +1655,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::questionari
   maxTries: 3
   currentTry: 0
+  canviarEscena: {fileID: 741781337}
   questionText: {fileID: 668143036}
   answer1Text: {fileID: 758391650}
   answer2Text: {fileID: 1441760921}

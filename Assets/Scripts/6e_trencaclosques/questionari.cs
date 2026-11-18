@@ -131,7 +131,15 @@ public class questionari : MonoBehaviour
     {
         correctText.text = (currentQuestion).ToString(); // Actualitzar el text de les preguntes acertades
         currentQuestion++;
+
+        if (currentQuestion > 5)
+        {
+            Win();
+            return;
+        }
+
         QuestionCheck();
+
     }
 
     void Incorrect() // Quan falles la pregunta
@@ -169,6 +177,6 @@ public class questionari : MonoBehaviour
     void Win() // Logica del que passa quan guanyes
     {
         Debug.Log("Has guanyat");
-        canviarEscena.ChangeScene(menu);
+        canviarEscena.ChangeScene();
     }
 }
