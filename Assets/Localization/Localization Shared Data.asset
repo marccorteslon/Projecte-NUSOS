@@ -35,6 +35,10 @@ MonoBehaviour:
     m_Key: menu_language
     m_Metadata:
       m_Items: []
+  - m_Id: 11973361265430528
+    m_Key: trencaclosques
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
