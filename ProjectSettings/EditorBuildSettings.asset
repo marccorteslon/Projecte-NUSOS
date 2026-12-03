@@ -27,7 +27,7 @@ EditorBuildSettings:
     path: Assets/Scenes/MiniGameTests/6e_trencaclosques.unity
     guid: ed0c5f1e45c14274a88b9f578575bae1
   - enabled: 1
-    path: Assets/Scenes/DVJ/Menu.unity
+    path: Assets/Scenes/DVJ/MenuPrincipal.unity
     guid: 07a83ff87633841429286288658c90d6
   - enabled: 1
     path: Assets/Scenes/DVJ/Game(Test).unity
