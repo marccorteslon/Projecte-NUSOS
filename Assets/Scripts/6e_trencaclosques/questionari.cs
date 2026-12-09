@@ -4,7 +4,7 @@ using TMPro;
 // DESCRIPCIÓ: Aquest script s'encarrega de la part de les preguntes del trencaclosques 6
 // FUNCIONAMENT: Aquest script es troba al GameManager
 
-public class questionari : MonoBehaviour
+public class Questionari : MonoBehaviour
 {
 
     public int maxTries = 3; // El màxim d'intents que es poden fer abans de reiniciar-se el questionari
