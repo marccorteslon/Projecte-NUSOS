@@ -7,8 +7,6 @@ using UnityEngine.EventSystems;
 public class CableDrag : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHandler
 
 {
-    public TextMeshProUGUI debugText; // El text del debug
-
     private RectTransform rectTransform; // Transform de la imatge UI
 
     private Canvas canvas; // Referencia del Canvas de la imatge
@@ -20,6 +18,9 @@ public class CableDrag : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDra
     private Vector2 posicionOriginal; // La posicio de on surt el cable
 
     private bool conectado = false; 
+
+
+    public bool encender = false; // bool para el puzle 5 que mira si es correcto la posicion del sensor encender es true
 
     private void Awake()
     {
@@ -52,11 +53,11 @@ public class CableDrag : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDra
                 encontrado = true;
                 if (objetivo == objetivoCorrecto)
                 {
-                    debugText.text = "Correcte";
+                    encender = true;
                 }
                 else
                 {
-                    debugText.text = "Incorrecte";
+                    encender = false;
                 }
                 break;
             }
