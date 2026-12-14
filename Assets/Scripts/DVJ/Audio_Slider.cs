@@ -1,44 +1,31 @@
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.UI;
 
+[RequireComponent(typeof(Slider))]
 public class Audio_Slider : MonoBehaviour
 {
-    [SerializeField]
-    private AudioMixer Mixer;
-    [SerializeField]
-    private AudioSource AudioSource;
-    [SerializeField]
-    private AudioMixMode MixMode;
-
-    public void OnChangeSlider(float value)
-    {
-        Debug.Log("Changing Slider");
-
-        switch (MixMode)
-        {
-            case AudioMixMode.LinearAudioSourceVolume:
-                AudioSource.volume = value;
-                break;
-
-            case AudioMixMode.LinearMixerVolume:
-                Mixer.SetFloat("Volume", (-80 + value + 100));
-                break;
-
-            case AudioMixMode.LogrithmicMixerVolume:
-                Mixer.SetFloat("Volume", Mathf.Log10(value) * 20);
-                break;
-        }
-    }
+    [SerializeField] private AudioMixer Mixer;
+    [SerializeField] private string volumeParameter = "MusicVolume";
 
     private void Start()
     {
-        Mixer.SetFloat("Volume", Mathf.Log10(PlayerPrefs.GetFloat("Volume", 1) * 20));
+        Slider slider = GetComponent<Slider>();
+        float value = Mathf.Clamp01(PlayerPrefs.GetFloat(volumeParameter, 1f));
+
+        slider.SetValueWithoutNotify(value);
+        ApplyVolume(value);
     }
 
-    public enum AudioMixMode
+    public void OnChangeSlider(float value)
     {
-        LinearAudioSourceVolume,
-        LinearMixerVolume,
-        LogrithmicMixerVolume
+        ApplyVolume(value);
+        PlayerPrefs.SetFloat(volumeParameter, value);
+    }
+
+    private void ApplyVolume(float value)
+    {
+        float decibels = 20f * Mathf.Log10(Mathf.Max(value, 0.0001f));
+        Mixer.SetFloat(volumeParameter, decibels);
     }
 }
