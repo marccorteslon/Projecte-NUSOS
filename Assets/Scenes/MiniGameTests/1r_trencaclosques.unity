@@ -1847,10 +1847,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Conversations
   exemple1: {fileID: 534783687}
   exemple2: {fileID: 479175476}
-  textExemple1: "Di\xE0leg exemple 1"
-  textExemple2: "Di\xE0leg exemple 2"
+  textExemple1:
+    m_TableReference:
+      m_TableCollectionName: GUID:10aac9be6587e9b40815f29b5559f8db
+    m_TableEntryReference:
+      m_KeyId: 16673650765463552
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  textExemple2:
+    m_TableReference:
+      m_TableCollectionName: GUID:10aac9be6587e9b40815f29b5559f8db
+    m_TableEntryReference:
+      m_KeyId: 16673650882904064
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   gestorDialegs: {fileID: 1593465942}
   camera: {fileID: 1857080540}
+  references:
+    version: 2
+    RefIds: []
 --- !u!4 &1593465941
 Transform:
   m_ObjectHideFlags: 0
@@ -1880,6 +1899,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueDisplay
   panell: {fileID: 1077156482}
   textPanell: {fileID: 2135725236}
+  distanciaEntrada: 150
+  duradaEntrada: 0.35
+  velocitatText: 35
 --- !u!1 &1617429569
 GameObject:
   m_ObjectHideFlags: 0

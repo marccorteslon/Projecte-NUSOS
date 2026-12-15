@@ -42,6 +42,14 @@ MonoBehaviour:
     m_Localized: 'Minijuego: '
     m_Metadata:
       m_Items: []
+  - m_Id: 16673650765463552
+    m_Localized: "Di\xE1logo de ejemplo 1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16673650882904064
+    m_Localized: "Di\xE1logo de ejemplo 2"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

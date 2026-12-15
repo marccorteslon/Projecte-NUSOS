@@ -42,6 +42,14 @@ MonoBehaviour:
     m_Localized: 'Trencaclosques: '
     m_Metadata:
       m_Items: []
+  - m_Id: 16673650765463552
+    m_Localized: "Di\xE0leg d'exemple 1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16673650882904064
+    m_Localized: "Di\xE0leg d'exemple 2"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

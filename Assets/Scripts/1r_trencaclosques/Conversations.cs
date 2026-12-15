@@ -1,13 +1,14 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 
 // DESCRIPCIÓ: Aquest script s'encarrega de gestionar les interaccions amb els personatges
 // mitjançant els clics del ratolí.
 
 // FUNCIONAMENT: Detecta quan es fa clic sobre un personatge, comprova quin objecte s'ha
-// seleccionat i envia el seu missatge corresponent a DialogueDisplay perquè el mostri
-// per pantalla. També evita detectar clics que es fan sobre elements de la interfície.
+// seleccionat i obté el seu missatge corresponent des del sistema de Localization.
+// Després, envia el text a DialogueDisplay perquè el mostri per pantalla.
 
 public class Conversations : MonoBehaviour
 {
@@ -15,9 +16,9 @@ public class Conversations : MonoBehaviour
     public GameObject exemple1;
     public GameObject exemple2;
 
-    [Header("Missatges")]
-    [TextArea] public string textExemple1;
-    [TextArea] public string textExemple2;
+    [Header("Missatges (Localization)")]
+    public LocalizedString textExemple1;
+    public LocalizedString textExemple2;
 
     [Header("Gestor de diàlegs")]
     public DialogueDisplay gestorDialegs;
@@ -56,11 +57,11 @@ public class Conversations : MonoBehaviour
 
                 if (EsObjecte(exemple1, objecteTocat))
                 {
-                    gestorDialegs.MostrarDialeg(textExemple1);
+                    gestorDialegs.MostrarDialeg(textExemple1.GetLocalizedString());
                 }
                 else if (EsObjecte(exemple2, objecteTocat))
                 {
-                    gestorDialegs.MostrarDialeg(textExemple2);
+                    gestorDialegs.MostrarDialeg(textExemple2.GetLocalizedString());
                 }
             }
         }
