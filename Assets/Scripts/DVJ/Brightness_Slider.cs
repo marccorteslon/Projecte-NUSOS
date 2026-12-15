@@ -10,6 +10,8 @@ public class Brightness_Slider : MonoBehaviour
 
     private static Image persistentDarkLayer;
 
+    private float lastSoundTime = -1f;
+
     private void Awake()
     {
         if (persistentDarkLayer == null)
@@ -45,6 +47,17 @@ public class Brightness_Slider : MonoBehaviour
     {
         Applybrightness(brillo);
         PlayerPrefs.SetFloat(brightnessClue, brillo);
+
+        if (Time.unscaledTime - lastSoundTime >= 0.1f)
+        {
+            var audio = Audio_Manager.instancia;
+
+            if (audio != null)
+            {
+                audio.PlaySFX(audio.sliderSound);
+                lastSoundTime = Time.unscaledTime;
+            }
+        }
     }
 
     private void Applybrightness(float brillo)

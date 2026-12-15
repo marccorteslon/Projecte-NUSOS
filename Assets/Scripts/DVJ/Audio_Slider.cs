@@ -6,7 +6,9 @@ using UnityEngine.UI;
 public class Audio_Slider : MonoBehaviour
 {
     [SerializeField] private AudioMixer Mixer;
-    [SerializeField] private string volumeParameter = "MusicVolume";
+    [SerializeField] private string volumeParameter = "VolumeParameter";
+
+    private float lastSoundTime = -1f;
 
     private void Start()
     {
@@ -21,6 +23,17 @@ public class Audio_Slider : MonoBehaviour
     {
         ApplyVolume(value);
         PlayerPrefs.SetFloat(volumeParameter, value);
+
+        if (Time.unscaledTime - lastSoundTime >= 0.1f)
+        {
+            var audio = Audio_Manager.instancia;
+
+            if (audio != null)
+            {
+                audio.PlaySFX(audio.sliderSound);
+                lastSoundTime = Time.unscaledTime;
+            }
+        }
     }
 
     private void ApplyVolume(float value)

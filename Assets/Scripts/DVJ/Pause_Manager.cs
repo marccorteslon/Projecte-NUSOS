@@ -9,6 +9,13 @@ public class Pause_Manager : MonoBehaviour
     private bool onPause;
     private float timeScaleBeforePause;
 
+    private Audio_Manager audioManager;
+
+    private void Start()
+    {
+        audioManager = Audio_Manager.instancia;
+    }
+
     private void Update()
     {
         if (Keyboard.current == null)
@@ -28,6 +35,12 @@ public class Pause_Manager : MonoBehaviour
 
     public void Pause()
     {
+        var audio = Audio_Manager.instancia;
+        if (audio != null)
+        {
+            audio.PlaySFX(audio.buttonClick);
+        }
+
         timeScaleBeforePause = Time.timeScale;
         onPause = true;
         Time.timeScale = 0f;
@@ -36,6 +49,12 @@ public class Pause_Manager : MonoBehaviour
 
     public void Resume()
     {
+        var audio = Audio_Manager.instancia;
+        if (audio != null)
+        {
+            audio.PlaySFX(audio.buttonClick);
+        }
+
         if (!onPause)
             return;
 
