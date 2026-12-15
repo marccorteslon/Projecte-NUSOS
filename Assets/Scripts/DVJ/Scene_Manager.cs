@@ -18,7 +18,6 @@ public class Scene_Manager : MonoBehaviour
 
     public void ChangeScene(string SceneName)
     {
-        Debug.Log("Change_Scene");
         SceneManager.LoadScene(SceneName);
     }
 

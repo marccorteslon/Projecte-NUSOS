@@ -8,7 +8,32 @@ public class Brightness_Slider : MonoBehaviour
 
     private const string brightnessClue = "Brightness";
 
-    private void Start()
+    private static Image persistentDarkLayer;
+
+    private void Awake()
+    {
+        if (persistentDarkLayer == null)
+        {
+            GameObject brightnessCanvas = new GameObject("BrightnessCanvas");
+
+            Canvas canvas = brightnessCanvas.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 9999;
+
+            darkLayer.transform.SetParent(brightnessCanvas.transform, false);
+            darkLayer.raycastTarget = false;
+            persistentDarkLayer = darkLayer;
+
+            DontDestroyOnLoad(brightnessCanvas);
+        }
+        else
+        {
+            Destroy(darkLayer.gameObject);
+            darkLayer = persistentDarkLayer;
+        }
+    }
+
+    private void OnEnable()
     {
         float brillo = Mathf.Clamp01(PlayerPrefs.GetFloat(brightnessClue, 1f));
 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Pause_Manager : MonoBehaviour
 {
@@ -10,16 +11,22 @@ public class Pause_Manager : MonoBehaviour
 
     private void Update()
     {
-        if (!Input.GetKeyDown(KeyCode.Escape) || optionsPanel.activeInHierarchy)
+        if (Keyboard.current == null)
             return;
 
-        if (onPause)
-            Resume();
-        else
-            Pause();
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if (optionsPanel.activeInHierarchy)
+                return;
+
+            if (pausePanel.activeSelf)
+                Resume();
+            else
+                Pause();
+        }
     }
 
-    private void Pause()
+    public void Pause()
     {
         timeScaleBeforePause = Time.timeScale;
         onPause = true;

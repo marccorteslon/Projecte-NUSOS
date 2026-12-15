@@ -2835,6 +2835,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6536631529005296267, guid: 576be6a57bd7d8b42a60e77b2a56cd30, type: 3}
+      propertyPath: m_text
+      value: 'Idioma:'
+      objectReference: {fileID: 0}
     - target: {fileID: 8888435892610533818, guid: 576be6a57bd7d8b42a60e77b2a56cd30, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
