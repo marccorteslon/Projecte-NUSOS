@@ -43,11 +43,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 16673650765463552
-    m_Localized: Dialogue example 1
+    m_Localized: Hi! I'm Anna Mujal. I'm a professor and researcher at the UPC. My mission is to find ways to make tugboats pollute less. I lead this team so that the Port of Barcelona can be blue and clean again!
     m_Metadata:
       m_Items: []
   - m_Id: 16673650882904064
-    m_Localized: Dialogue example 2
+    m_Localized: Hi, how's it going? I've come from Mollerussa with the tech equipment. We'll use sensors like a flow meter to measure the smoke in the pipes, and the Testo Maritime to find out which gases are in the tugboat's funnel. Be careful with these parts, they're very delicate!
     m_Metadata:
       m_Items: []
   references:

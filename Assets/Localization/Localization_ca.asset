@@ -43,11 +43,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 16673650765463552
-    m_Localized: "Di\xE0leg d'exemple 1"
+    m_Localized: "Hola! Soc l'Anna Mujal. Soc professora i investigadora a la UPC. La meva missi\xF3 \xE9s trobar solucions perqu\xE8 els remolcadors no contaminin tant. Lidero aquest equip per aconseguir que el Port de Barcelona torni a ser blau i net!"
     m_Metadata:
       m_Items: []
   - m_Id: 16673650882904064
-    m_Localized: "Di\xE0leg d'exemple 2"
+    m_Localized: "Hola, qu\xE8 tal! Vinc de Mollerussa amb el material tecnol\xF2gic. Farem servir sensors com un cabal\xEDmetre per mesurar el fum de les canonades i el Testo Mar\xEDtim per saber quin tipus de gasos hi ha a la xemeneia del remolcador. Tracta b\xE9 aquestes peces, que s\xF3n molt delicades!"
     m_Metadata:
       m_Items: []
   references:

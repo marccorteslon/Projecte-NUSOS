@@ -43,11 +43,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 16673650765463552
-    m_Localized: "Di\xE1logo de ejemplo 1"
+    m_Localized: "\xA1Hola! Soy Anna Mujal. Soy profesora e investigadora en la UPC. Mi misi\xF3n es encontrar soluciones para que los remolcadores no contaminen tanto. \xA1Lidero este equipo para conseguir que el Puerto de Barcelona vuelva a ser azul y limpio!"
     m_Metadata:
       m_Items: []
   - m_Id: 16673650882904064
-    m_Localized: "Di\xE1logo de ejemplo 2"
+    m_Localized: "\xA1Hola, qu\xE9 tal! Vengo de Mollerussa con el material tecnol\xF3gico. Usaremos sensores como un caudal\xEDmetro para medir el humo de las tuber\xEDas y el Testo Mar\xEDtimo para saber qu\xE9 tipo de gases hay en la chimenea del remolcador. \xA1Trata bien estas piezas, que son muy delicadas!"
     m_Metadata:
       m_Items: []
   references:
